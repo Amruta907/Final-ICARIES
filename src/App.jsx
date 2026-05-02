@@ -11,6 +11,8 @@ import shegao from '../assets/shegao.jpg';
 // import dharkhora from '../assets/dharkhora.webp';
 import semadoh from '../assets/semadoh.jpg';
 import connectivity from '../assets/connectivity.png';
+const landmarkHotel = new URL('../assets/landmark.avif', import.meta.url).href;
+const primeParkHotel = new URL('../assets/prime-park.avif', import.meta.url).href;
 import logo from '../assets/logo.jpeg';
 
 const icons = {
@@ -619,6 +621,29 @@ function PaymentPage() {
 }
 
 function VenuePage() {
+  const [selectedMapLocation, setSelectedMapLocation] = useState(null);
+
+  const locations = [
+    {
+      id: 'amravati',
+      name: 'Amravati City',
+      address: 'Amravati, Maharashtra, India',
+      description: 'The cultural heart of Vidarbha region, strategically located and well-connected.',
+      lat: 20.9517,
+      lng: 77.7567,
+      mapQuery: 'Amravati, Maharashtra, India'
+    },
+    {
+      id: 'prmitr',
+      name: 'Prof. Ram Meghe Institute of Technology and Research',
+      address: 'Badnera, Amravati, Maharashtra, India',
+      description: 'State-of-the-art campus hosting the ICARIES 2026 conference.',
+      lat: 20.8782,
+      lng: 77.75355,
+      mapQuery: 'Prof. Ram Meghe Institute of Technology and Research, Badnera'
+    }
+  ];
+
   return (
     <>
       <div className="subpage-hero">
@@ -636,7 +661,36 @@ function VenuePage() {
           <span className="sec-eyebrow">Section 1</span>
           <h2 className="sec-title">Location</h2>
           <div className="sec-bar"></div>
-          <p>Address, map, and campus details here.</p>
+          <div className="locations-grid">
+            {locations.map((location) => (
+              <article key={location.id} className="location-card">
+                <div className="location-map-mini">
+                  <iframe
+                    width="100%"
+                    height="250"
+                    style={{ border: 'none', borderRadius: '12px' }}
+                    loading="lazy"
+                    allowFullScreen=""
+                    src={`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3741.8${Math.random()}!2d${location.lng}!3d${location.lat}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s${encodeURIComponent(location.mapQuery)}!5e0!3m2!1sen!2sin!4v${Math.random()}`}
+                  ></iframe>
+                </div>
+                <div className="location-card-body">
+                  <h3 className="location-card-title">{location.name}</h3>
+                  <p className="location-card-address">{location.address}</p>
+                  <p className="location-card-desc">{location.description}</p>
+                  <a
+                    href={buildGoogleMapUrl(location.mapQuery)}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="btn btn-outline-blue"
+                    style={{ marginTop: '1rem', display: 'inline-block' }}
+                  >
+                    {icons.arr} View Full Map
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -645,7 +699,29 @@ function VenuePage() {
           <span className="sec-eyebrow">Section 2</span>
           <h2 className="sec-title">Accommodation</h2>
           <div className="sec-bar"></div>
-          <p>Hotels, guest houses, room types, contact info here.</p>
+          <p>Choose from recommended hotels near the conference venue, with convenient booking access.</p>
+          <div className="hotel-grid">
+            <article className="hotel-card">
+              <div className="hotel-card-img">
+                <img src={primeParkHotel} alt="Prime Park Hotel, Amravati" />
+              </div>
+              <div className="hotel-card-body">
+                <h3 className="hotel-card-title">Prime Park</h3>
+                <p className="hotel-card-desc">A premium stay option with spacious rooms, hearty breakfasts, and trusted hotel comforts.</p>
+                <a href="https://www.makemytrip.com/hotels/hotel-details/?hotelId=202002181549124515&_uCurrency=INR&cc=IN&checkin=06062026&checkout=06072026&city=CTAMR&country=IN&guid=4b853e5c-f1f7-491a-a391-7dd0e74b5d66&lat=20.8782&lng=77.75355&locusId=CTAMR&locusType=city&mmAreaTag=Badnera%7CARBADN&modifyDates=true&parentHostName=www.makemytrip.com&rank=1&roomStayQualifier=2e0e&rsc=1e2e0e&searchText=Badnera%2C%20Amravati&seoDS=true&seoReq=1777724055024&urlRequired=true&mtkeys=undefined" target="_blank" rel="noreferrer noopener" className="btn btn-outline-blue hotel-btn">Visit</a>
+              </div>
+            </article>
+            <article className="hotel-card">
+              <div className="hotel-card-img">
+                <img src={landmarkHotel} alt="Landmark Continental Hotel, Amravati" />
+              </div>
+              <div className="hotel-card-body">
+                <h3 className="hotel-card-title">Landmark Continental</h3>
+                <p className="hotel-card-desc">Modern rooms and easy access to local dining with comfortable amenities and friendly service.</p>
+                <a href="https://www.makemytrip.com/hotels/landmark_continental-details-amravati.html" target="_blank" rel="noreferrer noopener" className="btn btn-outline-blue hotel-btn">Visit</a>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -654,7 +730,58 @@ function VenuePage() {
           <span className="sec-eyebrow">Section 3</span>
           <h2 className="sec-title">Transportation Modes</h2>
           <div className="sec-bar"></div>
-          <p>Rail, road, airport, cab, bus details here.</p>
+          
+          <div className="transport-journey">
+            <div className="journey-stage">
+              <h3 className="stage-title">Stage 1: Reach Nagpur</h3>
+              <p className="stage-subtitle">Choose your preferred mode of transport to reach Nagpur</p>
+              <div className="transport-grid">
+                <article className="transport-card">
+                  <div className="transport-icon"><i className="fa-solid fa-plane"></i></div>
+                  <h4 className="transport-name">Aeroplane</h4>
+                  <p className="transport-detail"><strong>Dr. Ambedkar International Airport</strong></p>
+                  <p className="transport-desc">International airport with flights from major Indian and international cities. Located ~80 km from city center. Approximately 1-2 hours to Amravati.</p>
+                </article>
+                <article className="transport-card">
+                  <div className="transport-icon"><i className="fa-solid fa-train-subway"></i></div>
+                  <h4 className="transport-name">Train</h4>
+                  <p className="transport-detail"><strong>Nagpur Central Station</strong></p>
+                  <p className="transport-desc">Well-connected railway hub. Regular trains from Delhi, Mumbai, Kolkata, and other major cities.</p>
+                </article>
+              </div>
+            </div>
+
+            <div className="journey-divider">
+              <div className="divider-line"></div>
+              <div className="divider-text">↓ From Nagpur to Amravati ↓</div>
+              <div className="divider-line"></div>
+            </div>
+
+            <div className="journey-stage">
+              <h3 className="stage-title">Stage 2: Nagpur to Amravati</h3>
+              <p className="stage-subtitle">Distance: ~250 km | Estimated travel time: 3-5 hours</p>
+              <div className="transport-grid">
+                <article className="transport-card">
+                  <div className="transport-icon"><i className="fa-solid fa-car"></i></div>
+                  <h4 className="transport-name">Cab</h4>
+                  <p className="transport-detail"><strong>Most Convenient</strong></p>
+                  <p className="transport-desc">Private cab or taxi services available. Door-to-door convenience. Recommended for comfort and flexible timing.</p>
+                </article>
+                <article className="transport-card">
+                  <div className="transport-icon"><i className="fa-solid fa-bus"></i></div>
+                  <h4 className="transport-name">Bus</h4>
+                  <p className="transport-detail"><strong>Budget Friendly</strong></p>
+                  <p className="transport-desc">Regular bus services from Nagpur to Amravati. AC and non-AC options available. Frequent departures throughout the day.</p>
+                </article>
+                <article className="transport-card">
+                  <div className="transport-icon"><i className="fa-solid fa-train-subway"></i></div>
+                  <h4 className="transport-name">Train</h4>
+                  <p className="transport-detail"><strong>Reliable & Comfortable</strong></p>
+                  <p className="transport-desc">Regional trains available from Nagpur Junction to Badnera Junction (10 km from Amravati). Check schedules in advance.</p>
+                </article>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </>
