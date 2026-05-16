@@ -1,69 +1,761 @@
 {
   "organizing": [
-    { "role": "Chief Patron",       "name": "President VYWS",                                          "org": "" },
-    { "role": "Patron",             "name": "VYWS Management",                                         "org": "" },
-    { "role": "General Chair",      "name": "Dr. Gajendra R. Bamnote",                                 "org": "PRMITR Badnera" },
-    { "role": "General Co-Chair",   "name": "Dr. Chandrashekhar N. Deshmukh & Dr. Mahendra A. Pund",   "org": "PRMITR Badnera" },
-    { "role": "Organizing Secretary","name": "Prof. Arpit U. Chaudhari",                               "org": "PRMITR Badnera" },
-    { "role": "Finance Chair",      "name": "Dr. Anand A. Chaudhari",                                  "org": "PRMITR Badnera" }
+    {
+      "role": "Chief Patron",
+      "name": "President VYWS",
+      "org": ""
+    },
+    {
+      "role": "Patron",
+      "name": "VYWS Management",
+      "org": ""
+    },
+    {
+      "role": "General Chair",
+      "name": "Dr. G. R. Bamnote",
+      "org": "PRMITR Badnera"
+    },
+    {
+      "role": "General Co-Chair",
+      "name": "Dr. C. N. Deshmukh",
+      "org": "PRMITR Badnera"
+    },
+    {
+      "role": "General Co-Chair",
+      "name": "Dr. M. A. Pund",
+      "org": "PRMITR Badnera"
+    },
+    {
+      "role": "Organizing Secretary",
+      "name": "Prof. A. U. Chaudhari",
+      "org": "PRMITR Badnera"
+    },
+    {
+      "role": "Finance Chair",
+      "name": "Dr. A. A. Chaudhari",
+      "org": "PRMITR Badnera"
+    }
   ],
-  "chairs": [
-    { "role": "Technical Program Chair",       "name": "Dr. Maithili S. Deshmukh",     "org": "PRMITR Badnera" },
-    { "role": "Technical Program Chair",       "name": "Dr. Roshan R. Karwa",          "org": "PRMITR Badnera" },
-    { "role": "Publication Chair",             "name": "Dr. Samir Deshmukh",           "org": "PRMITR Badnera" },
-    { "role": "Publication Chair",             "name": "Prof. A. G. Mahalle",          "org": "PRMITR Badnera" },
-    { "role": "Advisory & Plenary Chair",      "name": "Dr. S. V. Pattalwar",          "org": "PRMITR Badnera" },
-    { "role": "Advisory & Plenary Chair",      "name": "Dr. C. R. Patil",             "org": "PRMITR Badnera" },
-    { "role": "Plagiarism & AI Check Chair",   "name": "Dr. Ms. Pranjali Deshmukh",   "org": "PRMITR Badnera" },
-    { "role": "Plagiarism & AI Check Chair",   "name": "Dr. Ms. Sumera M. Iqbal",     "org": "PRMITR Badnera" }
+  "technical": [
+    {
+      "role": "Chair",
+      "name": " Dr. M. S. Deshmukh",
+      "org": "PRMITR, Badnera"
+    },
+    {
+      "role": "Chair",
+      "name": " Dr. R. R. Karwa",
+      "org": "PRMITR, Badnera"
+    },
+    {
+      "role": "Co-Chair",
+      "name": "Dr. S. P. Ingale",
+      "org": "Assistant Prof, PRMITR, Badnera  "
+    },
+    {
+      "role": "Co-Chair",
+      "name": "Dr. S. G. Pundkar",
+      "org": "Assistant Prof, PRMITR, Badnera"
+    },
+    {
+      "name": "Dr. R. A. Kale",
+      "org": "Assistant Prof, PRMITR, Badnera"
+    },
+    {
+      "name": "Dr. Y. A. Dhumale",
+      "org": "Assistant Prof, PRMITR, Badnera"
+    },
+    {
+      "name": " Dr. P. S. Deshmukh ",
+      "org": "Assistant Prof, PRMITR, Badnera"
+    },
+    {
+      "name": "Dr. U. V. Nikam",
+      "org": "Assistant Prof, PRMITR, Badnera"
+    },
+    {
+      "name": "Dr. A. Burange",
+      "org": "Assistant Prof, PRMITR, Badnera"
+    },
+    {
+      "name": "Dr. K. S. Belsare",
+      "org": "Assistant Prof, PRMITR, Badnera"
+    },
+    {
+      "name": "Dr. R. Kolhekar",
+      "org": "Assistant Prof, PRMITR, Badnera"
+    },
+    {
+      "name": "Dr. P. P. Deshmukh",
+      "org": "Assistant Prof, PRMITR, Badnera"
+    },
+    {
+      "name": "Dr. N. S. Thakare",
+      "org": "Assistant Prof, PRMITR, Badnera"
+    },
+    
+    {
+      "name": "Dr. Roshan Bodile",
+      "org": "NIT Jalandhar "
+    },
+    {
+      "name": "Dr. Sunil Wankhade",
+      "org": "Head & Professor, Dept of IT, Rajiv Gandhi Institute of Technology, Mumbai "
+    },
+    {
+      "name": "Dr. Ankush Hutke",
+      "org": "Assistant professor, Dept of IT, Rajiv Gandhi Institute of Technology, Mumbai "
+    },
+    {
+      "name": "Mr. Roshan Halmare",
+      "org": "Lead Database Administrator, Global Payments, India "
+    },
+    {
+      "name": "Mr. Shyam Sharma",
+      "org": "Technical Lead, Wipro Technologies, India "
+    },
+    {
+      "name": " Dr. Amruta Deshmukh",
+      "org": " Ciena Corporation, USA "
+    },
+    {
+      "name": "Mr. Saurabh Deshmukh",
+      "org": "Senior Data Architect, Cognizant Worldwide, UK "
+    },
+    {
+      "name": " Mr. Apoorv Sawale",
+      "org": " Sr ETL Developer, ARAG Legal Insurance, USA "
+    },
+    {
+      "name": "Mr. Mangesh Pimprikar",
+      "org": "Technical Manager/ Architect, Cognizant Technology, USA"
+    },
+    {
+      "name": "Mr. Vinay Purushe",
+      "org": "Consultant, TCS, USA"
+    },
+    {
+      "name": "Mr. Ajinkya P. Chatur",
+      "org": "Senior Software Developer, U.S. Bancorp, USA"
+    },
+    {
+      "name": "Ms. Pooja Rajurkar",
+      "org": "Enterprisewide Manager, Siemens Healthineers, USA"
+    },
+    {
+      "name": "Mr. Hrishav Kumar",
+      "org": "SAP Operations Technical Team Lead, C&A, Germany"
+    },
+    {
+      "name": "Mr. Nilesh Sarode",
+      "org": "Software Engineer, United Health Group, Ireland"
+    },
+    {
+      "name": "Ms. Amruta Chorey",
+      "org": "Business Analyst, Blue Cross Blue Shield, USA"
+    },
+    {
+      "name": "Ms. Rashi Dhande",
+      "org": "Software Engineer, Progyny, USA"
+    },
+    {
+      "name": "Dr. Rohit Singh",
+      "org": "NIT Jalandhar"
+    },
+    {
+      "name": "Dr. Kundan Kumar",
+      "org": "NIT Jalandhar"
+    },
+    {
+      "name": "Dr. Aijaz Mehdi Zaidi",
+      "org": "NIT Jalandhar"
+    },
+    {
+      "name": "Dr. Monali Gulhane",
+      "org": "IEEE Senior Member, Assistant Professor, Symbiosis Institute Of Technology Nagpur"
+    },
+    {
+      "name": "Dr. Sachchidanand",
+      "org": "NIT Jalandhar"
+    },
+    {
+      "name": "Dr. V Narasimha Nayak",
+      "org": "NIT Jalandhar"
+    },
+    {
+      "name": "Dr. Kappala Vinod Kiran",
+      "org": "NIT Jalandhar"
+    },
+    {
+      "name": "Dr. Somesula Manoj Kumar",
+      "org": "NIT Jalandhar"
+    },
+    {
+      "name": "Dr. Banalaxmi Brahma",
+      "org": "NIT Jalandhar"
+    },
+    {
+      "name": "Dr. Jailsingh Bhookya",
+      "org": "NIT Calicut"
+    },
+    {
+      "name": "Dr. Gautam Borkar",
+      "org": "Professor, Ramrao Adik Institute of Technology, Nerul Navi Mumbai"
+    },
+    {
+      "name": "Dr. Shivaji Lahane",
+      "org": "GES R.H. Sapat COE, Management Studies, Nashik"
+    },
+    {
+      "name": "Mr. Hemant Rajkule",
+      "org": "CEO, ASPEN Systems & Software, Pune"
+    },
+    {
+      "name": "Ms. Sapana Kawle",
+      "org": "Data Analyst, Nvidia, India"
+    },
+    {
+      "name": "Dr. Ankush D. Sawarkar",
+      "org": "Assistant Professor, SGGSIE&T, Nanded, India"
+    },
+    {
+      "name": "Prof. R. R. Papalkar",
+      "org": "Assistant Professor, VIT Pune"
+    },
+    {
+      "name": "Dr. Shreyash R. Hole",
+      "org": "Assistant Professor, SIT Nagpur"
+    },
+    {
+      "name": "Mr. Pratik B Raut",
+      "org": "Sr. Development Engg. Manager, Asimily India Pvt Ltd., India"
+    },
+    {
+      "name": "Dr. Sheetal S. Dhande",
+      "org": "Assistant Professor, Sipna Engg COE, Amravati"
+    },
+    {
+      "name": "Dr. Yogesh Thakare",
+      "org": "SRCOEM, Nagpur"
+    },
+    {
+      "name": "Dr. Jayendra Jadhav",
+      "org": "Assistant Professor, Vishwakarma University"
+    },
+    {
+      "name": "Prof. (Dr.) Satish N. Gujar",
+      "org": "Professor and Head of MTech, MSc, MCA Program, JSPM University Pune, India"
+    },
+    {
+      "name": "Dr. Sandeep S. Deshmukh",
+      "org": "Professor, Dept of Mechanical Engineering, BITS Pilani, Hyderabad Campus"
+    },
+    {
+      "name": "Dr. Shyamkumar Kalpande",
+      "org": "Professor & Head, Department of Mechanical Engineering, MET Bhujbal Knowledge City Nashik"
+    },
+    {
+      "name": "Dr. Vishal Sulakhe",
+      "org": "HOD Mechanical, Sandeep University Nashik"
+    },
+    {
+      "name": "Dr. Arun Thakare",
+      "org": "Associate Professor, GH Raisoni College of Engineering & Management, Pune"
+    },
+    {
+      "name": "Dr. Sunil Dambhare",
+      "org": "Director IQAC & Professor, Department of Mechanical Engineering, DY Patil International University Akurdi, Pune"
+    },
+    {
+      "name": "Dr. Sanjay Pohekar",
+      "org": "Professor & Head, Research Programs, Symbiosis Center of Research Innovation, Pune"
+    },
+    {
+      "name": "Dr. Avinash D Gawande",
+      "org": "Professor, SIPNA COE, Amravati"
+    },
+    {
+      "name": "Dr. Pradnya Borkar",
+      "org": "Associate Professor, Symbiosis Institute of Technology, Nagpur"
+    },
+    {
+      "name": "Dr. Poorva Agrawal",
+      "org": "Associate Professor, MPSTME, SVKM'S NMIMS, India"
+    },
+    {
+      "name": "Dr. Amol P. Bhopale",
+      "org": "Assistant Professor, IIIT Nagpur, India"
+    },
+    {
+      "name": "Prof. V. K. Bhangdiya",
+      "org": "IEEE Member, Assistant Professor, SSGMCE, Shegaon"
+    },
+    {
+      "name": "Dr. Pratik Agrawal",
+      "org": "IEEE Senior Member, Assistant Professor, Symbiosis Institute of Technology Nagpur"
+    },
+    {
+      "name": "Dr. Monali Gulhane",
+      "org": "IEEE Senior Member, Assistant Professor, Symbiosis Institute of Technology Nagpur"
+    },
+    {
+      "name": "Dr. Pradnya Borkar",
+      "org": "IEEE Senior Member, Associate Professor, Symbiosis Institute of Technology Nagpur"
+    },
+    {
+      "name": "Dr. Piyush Chavhan",
+      "org": "IEEE Senior Member, Associate Professor, Symbiosis Institute of Technology Nagpur"
+    },
+    {
+      "name": "Dr. Bhupesh Dewangan",
+      "org": "IEEE Senior Member, Associate Professor, Symbiosis Institute of Technology Nagpur"
+    },
+    {
+      "name": "Dr. Gaurav Londhe",
+      "org": "IEEE Senior Member, Associate Professor, Symbiosis Institute of Technology Nagpur"
+    },
+    {
+      "name": "Dr. Akhil Gupta",
+      "org": "IEEE Senior Member, Associate Professor, Symbiosis Institute of Technology Nagpur"
+    },
+    {
+      "name": "Dr. Mohan Kumar",
+      "org": "IEEE Senior Member, Professor, Symbiosis Institute of Technology Nagpur"
+    },
+    {
+      "name": "Dr. Priya Dasarwar",
+      "org": "Assistant Professor, IEEE Senior Member, Symbiosis Institute of Technology Nagpur"
+    },
+    {
+      "name": "Dr. Shreyash Hole",
+      "org": "IEEE Senior Member, Assistant Professor, Symbiosis Institute of Technology Nagpur"
+    },
+    {
+      "name": "Dr. Nikhil Mangrulkar",
+      "org": "IEEE Senior Member, Assistant Professor, Symbiosis Institute of Technology Nagpur"
+    },
+    {
+      "name": "Dr. Harshala Shingane",
+      "org": "IEEE Senior Member, Assistant Professor, Symbiosis Institute of Technology Nagpur"
+    },
+    {
+      "name": "Dr. Mona Mulchandani",
+      "org": "IEEE Senior Member, Symbiosis Institute of Technology Nagpur"
+    },
+    {
+      "name": "Dr. Praful Pardhi",
+      "org": "IEEE Senior Member, Ramdev Baba University Nagpur"
+    },
+    {
+      "name": "Dr. Sandeep Uskewar",
+      "org": "IEEE Member, SVKM's Institute of Technology, Dhule"
+    },
+    {
+      "name": "Dr. Chetan Puri",
+      "org": "HoD CSE, IEEE Member, Faculty of Engineering and Technology, Datta Meghe Institute of Higher Education and Research (DU)"
+    }
   ],
-  "international": [
-    { "name": "Dr. Amruta Deshmukh",    "org": "Ciena Corporation, USA" },
-    { "name": "Mr. Saurabh Deshmukh",   "org": "Senior Data Architect, Cognizant, UK" },
-    { "name": "Vinothkumar Kolluru",    "org": "Senior Professional, USA" },
-    { "name": "Apoorv Sawale",          "org": "Sr ETL Developer, ARAG Legal Insurance, USA" },
-    { "name": "Mangesh Pimprikar",      "org": "Technical Manager/Architect, Cognizant, USA" },
-    { "name": "Vinay Purushe",          "org": "Consultant, TCS, USA" },
-    { "name": "Pooja Rajurkar",         "org": "Enterprisewide Manager, Siemens Healthineers, USA" },
-    { "name": "Hrishav Kumar",          "org": "SAP Operations Technical Lead, C&A, Germany" },
-    { "name": "Rohit Pande",            "org": "Senior Engineer, LTM, USA" }
+  "publication": [
+    {
+      "role": "Publication Chair",
+      "name": "Dr. Samir Deshmukh",
+      "org": ""
+    },
+    {
+      "role": "Publication Chair",
+      "name": "Prof. A. U. Chaudhari",
+      "org": ""
+    },
+    {
+      "role": "Publication Chair",
+      "name": "Dr. K. R. Hole",
+      "org": ""
+    }
   ],
-  "national": [
-    { "name": "Dr. Roshan Bodile",          "org": "NIT Jalandhar" },
-    { "name": "Dr. Ms. M. S. Deshmukh",     "org": "Asst. Prof, PRMITR, Badnera" },
-    { "name": "Dr. R. R. Karwa",            "org": "Asst. Prof, PRMITR, Badnera" },
-    { "name": "Dr. Shital Raut",            "org": "Professor, VNIT, Nagpur" },
-    { "name": "Dr. A. S. Tiwari",           "org": "VNIT, Nagpur" },
-    { "name": "Dr. Rohit Singh",            "org": "NIT Jalandhar" },
-    { "name": "Dr. Kundan Kumar",           "org": "NIT Jalandhar" },
-    { "name": "Dr. Aijaz Mehdi Zaidi",      "org": "NIT Jalandhar" },
-    { "name": "Dr. Sachchidanand",          "org": "NIT Jalandhar" },
-    { "name": "Dr. V. Narasimha Nayak",     "org": "NIT Jalandhar" },
-    { "name": "Dr. Kappala Vinod Kiran",    "org": "NIT Jalandhar" },
-    { "name": "Dr. Somesula Manoj Kumar",   "org": "NIT Jalandhar" },
-    { "name": "Dr. Banalaxmi Brahmar",   "org": "NIT Jalandhar" },
-    { "name": "Dr. Jailsingh Bhookya",   "org": "NIT Calicut" },
-    { "name": "Dr. Gautam Borkar",   "org": " Professor, Ramrao Adik Institute of Technology Nerul Navi Mumbai" },
-    { "name": "Dr. Sunil Wankhade",   "org": " Head & Professor" },
-    { "name": "Dr. Ankush Hutke",   "org": " Assistant professor, Dept of IT, Rajiv Gandhi Institute of Technology Mumbai" },
-    { "name": "Mr. Hemant Rajkule",   "org": "CEO, ASPEN Systems & Software, Pune" },
-    { "name": "Mr. Roshan Halmare",   "org": " Lead Database Administrator, Global Payments, India " },
-    { "name": "Sapana Kawle",   "org": "Data Analyst, Nvidia" },
-    { "name": "Dr. Ankush D. Sawarkar",   "org": "Assistant Professor, SGGSIE&T, Nanded India " },
-    { "name": "Prof. R. R. Papalkar",   "org": "Assistant Professor, VIT Pune" },
-    { "name": "Dr. Shreyash R. Hole",   "org": "Assistant Professor, VST Nagpur" },
-    { "name": "Shyam Sharma",   "org": "Technical Lead, Wipro Technologies, India" },
-    { "name": "Pratik B Rau",   "org": "Sr. Development Engg. Manager, Asimily India Pvt Ltd., India" },
-    { "name": "Dr. Sheetal S. Dhande",   "org": "Assistant Professor, Sipna Engg, COE, Amravati" },
-    { "name": "Dr. Yogesh Thakare",   "org": "SRCOEM, Nagpur" },
-    { "name": "Jayendra Jadhav",   "org": "" },
-    { "name": "Prof. (Dr.) Satish N. Gujar",   "org": "Professor and Head of MTech, MSc, MCA Program, JSPM University Pune, INDIA" },
-    { "name": "Dr. Sandeep S. Deshmukh",   "org": "Professor and Dept of Mech Engg, Bits Pilani, Hydrabad Campus " },
-    { "name": "Dr. Shyamkumar Kalpande",   "org": "Professor & Head, Department of Mechanical Engg, MET, Bhujbal Knowledge City Nashik" },
-    { "name": "Dr. Vishal Sulakhe " , "org": " HOD Mechanical,Sandeep University Nashik" },
-    { "name": "Dr. Arun Thakare",   "org": " Associate Professor, GH Raisoni College of Engg & mngt, Pune " },
-    { "name": "Dr. Sunil Dambhare",   "org": " Director IQAC & Professor, Department of Mechanical Engineering, DY Patil Intenational University Akurdi, Pune" },
-    { "name": "Dr. Sanjay Pohekar",   "org": "professor & Head, Research Programs, Symbiosis Center of Research Innovation, Pune" },
-    { "name": "Dr. Avinash D Gawande",   "org": "Professor, SIPNA coe, Amravati" }
+  "advisory": [
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Dr. S. V. Pattalwar",
+      "org": ""
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Dr. C. R. Patil",
+      "org": "Chair"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Major Dr. V. A. Narayana",
+      "org": "Principal, CMR College of Engineering Technology, Kandlakoya, Hyderabad, Telangana"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Dr. Shankar D. Nawale",
+      "org": "Principal, SPSPM’s N. B. Nawale Sinhgad College of Engineering, Kegaon, Solapur"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Dr. Sanjay T. Gandhe",
+      "org": "Principal, PICT Pune"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Dr. Vikram Patil",
+      "org": "Principal, Faculty of Engineering, Yashoda Technical Campus, Satara"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Dr. S. D. Shirbahadurkar",
+      "org": "Principal, Dr. D. Y. Patil Technical Campus (DYPTC), Varale-Talegaon, Pune"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Pon Harshavardhanan",
+      "org": "Professor & Dean, VIT Bhopal"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Dr. Manoj B Chandak",
+      "org": "Principal & IEEE Member, RKEC, Nagpur"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Dr. Ashish Mahalle",
+      "org": "Principal, Govt. College of Engineering, Amravati"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Dr. Atul Borde",
+      "org": "Principal, Govt. Polytechnic, Amravati"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Dr. Nishant Saurabh",
+      "org": "Assistant Professor, Utrecht University, The Netherlands"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Dr. P. S. Deshpande",
+      "org": "Professor, VNIT, Nagpur"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Dr. U. A. Deshpande",
+      "org": "Professor, VNIT, Nagpur"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Mr. Anshuman Pund",
+      "org": "Chief Security Officer, SBM Bank, India"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Dr. Sonali Patil",
+      "org": "Professor & Head, Senior IEEE Member, PCCOE, Pune"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Mr. Narendra Kale",
+      "org": "Director, NN Technology Solutions, Navi Mumbai"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Dr. Sachin Sakhare",
+      "org": "Professor & Head, MMCOE"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Dr. Shashikant Patil",
+      "org": "Professor, Atlas SkillTech University, Mumbai"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Dr. Nilesh N. Thakur",
+      "org": "Professor, YCCE, Nagpur"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Dr. Mrs. A. V. Malviya",
+      "org": "IEEE Senior Member, Associate Professor, SIPNA COE, Amravati"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Dr. P. R. Deshmukh",
+      "org": "IEEE Senior Member, Associate Professor, Govt COE, Amravati"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Dr. S. B. Somani",
+      "org": "IEEE Member, Principal, SSGMCE, Shegaon"
+    },
+    {
+      "role": "Advisory and Plenary Chair",
+      "name": "Dr. Sandeep Kumar",
+      "org": "IEEE Senior Member, Deputy Director & Professor, SIT, Nagpur"
+    }
+  ],
+  "plagiarism": [
+    {
+      "role": "Plagiarism and AI Checking Chair",
+      "name": "Dr. Pranjali Deshmukh",
+      "org": ""
+    },
+    {
+      "role": "Plagiarism and AI Checking Chair",
+      "name": "Dr. S. M. Iqbal",
+      "org": ""
+    },
+    {
+      "role": "Plagiarism and AI Checking Chair",
+      "name": "Prof. Nikita Band",
+      "org": "Co-Chair"
+    },
+    {
+      "role": "Plagiarism and AI Checking Chair",
+      "name": "Prof. P. N. Deshmukh",
+      "org": "Co-Chair"
+    },
+    {
+      "role": "Plagiarism and AI Checking Chair",
+      "name": "Dr. N. S. Dandge",
+      "org": "Co-Chair"
+    },
+    {
+      "role": "Plagiarism and AI Checking Chair",
+      "name": "Prof. S. V. Kalbande",
+      "org": "Co-Chair"
+    },
+    {
+      "role": "Plagiarism and AI Checking Chair",
+      "name": "Prof. S. G. Taley",
+      "org": "Co-Chair"
+    }
+  ],
+  "operational": [
+    {
+      "role": "Registration Chair",
+      "name": "Dr. S. R. Gupta",
+      "org": "Chair"
+    },
+    {
+      "role": "Registration Chair",
+      "name": "Prof. V. N. Maldhure",
+      "org": ""
+    },
+    {
+      "role": "Registration Chair",
+      "name": "Prof. R. A. Wakode",
+      "org": ""
+    },
+    {
+      "role": "Registration Chair",
+      "name": "Prof. S. S. Dhok",
+      "org": ""
+    },
+    {
+      "role": "Registration Chair",
+      "name": "Prof. S. P. Mahindre",
+      "org": ""
+    },
+    {
+      "role": "Hall Arrangement",
+      "name": "Prof. Saurabh Paropte",
+      "org": "Chair"
+    },
+    {
+      "role": "Hall Arrangement",
+      "name": "Dr. R. A. Tiwari",
+      "org": ""
+    },
+    {
+      "role": "Hall Arrangement",
+      "name": "Prof. V. M. Sarad",
+      "org": ""
+    },
+    {
+      "role": "Food Arrangement and Transportation Chair",
+      "name": "Prof. T. P. Adhau",
+      "org": "Chair"
+    },
+    {
+      "role": "Food Arrangement and Transportation Chair",
+      "name": "Prof. A. O. Sable",
+      "org": ""
+    },
+    {
+      "role": "Session Management",
+      "name": "Dr. R. A. Meshram",
+      "org": ""
+    },
+    {
+      "role": "Session Management",
+      "name": "Dr. A. S. Utane",
+      "org": ""
+    },
+    {
+      "role": "Session Management",
+      "name": "Prof. N. A. Deshmukh",
+      "org": ""
+    },
+    {
+      "role": "Session Management",
+      "name": "Prof. P. N. Deshmukh",
+      "org": ""
+    },
+    {
+      "role": "Hospitality Committee",
+      "name": "Dr. N. N. Khalsa",
+      "org": "Chair"
+    },
+    {
+      "role": "Hospitality Committee",
+      "name": "Prof. D. P. Paraskar",
+      "org": ""
+    },
+    {
+      "role": "Hospitality Committee",
+      "name": "Dr. H. D. Kale",
+      "org": ""
+    },
+    {
+      "role": "Publicity Chair",
+      "name": "Dr. A. G. Kadu",
+      "org": "Chair"
+    },
+    {
+      "role": "Publicity Chair",
+      "name": "Dr. A. R. Mune",
+      "org": ""
+    },
+    {
+      "role": "Publicity Chair",
+      "name": "Prof. C. W. Rawarkar",
+      "org": ""
+    },
+    {
+      "role": "Publicity Chair",
+      "name": "Dr. N. V. Kadam",
+      "org": ""
+    },
+    {
+      "role": "Publicity Chair",
+      "name": "Prof. H. D. Misalkar",
+      "org": ""
+    },
+    {
+      "role": "Publicity Chair",
+      "name": "Prof. A. R. Solanke",
+      "org": ""
+    },
+    {
+      "role": "Publicity Chair",
+      "name": "Dr. S. R. Sarda",
+      "org": ""
+    },
+    {
+      "role": "Publicity Chair",
+      "name": "Dr. S. A. Nirmal",
+      "org": ""
+    },
+    {
+      "role": "Publicity Chair",
+      "name": "Prof. A. B. Pardikar",
+      "org": ""
+    },
+    {
+      "role": "Publicity Chair",
+      "name": "Dr. A. I. Rokade",
+      "org": ""
+    },
+    {
+      "role": "Website and CMT Handling Chair",
+      "name": "Dr. S. S. Dandge",
+      "org": "Chair"
+    },
+    {
+      "role": "Website and CMT Handling Chair",
+      "name": "Dr. Abhishek Gulhane",
+      "org": "Chair"
+    },
+    {
+      "role": "Website and CMT Handling Chair",
+      "name": "Dr. N. M. Yawale",
+      "org": ""
+    },
+    {
+      "role": "Website and CMT Handling Chair",
+      "name": "Prof. A. G. Mahalle",
+      "org": ""
+    },
+    {
+      "role": "Website and CMT Handling Chair",
+      "name": "Prof. Ms. A. S. Chaudhari",
+      "org": ""
+    },
+    {
+      "role": "Website and CMT Handling Chair",
+      "name": "Prof. K. P. Deshmukh",
+      "org": ""
+    },
+    {
+      "role": "Design and Printing Committee",
+      "name": "Dr. S. P. Akarte",
+      "org": "Chair"
+    },
+    {
+      "role": "Inauguration & Stage Arrangement Chair",
+      "name": "Dr. S. S. Tantarpale",
+      "org": "Chair"
+    },
+    {
+      "role": "Inauguration & Stage Arrangement Chair",
+      "name": "Dr. Ms. K. H. Deshmukh",
+      "org": ""
+    },
+    {
+      "role": "Inauguration & Stage Arrangement Chair",
+      "name": "Dr. Ms. M. A. Deshmukh",
+      "org": ""
+    },
+    {
+      "role": "Inauguration & Stage Arrangement Chair",
+      "name": "Dr. G. J. Sawale",
+      "org": ""
+    },
+    {
+      "role": "Inauguration & Stage Arrangement Chair",
+      "name": "Prof. Ms. R. P. Sawarkar",
+      "org": ""
+    },
+    {
+      "role": "Inauguration & Stage Arrangement Chair",
+      "name": "Prof. Ms. N. K. Chede",
+      "org": ""
+    },
+    {
+      "role": "Press Notes Preparation & Photography Chair",
+      "name": "Dr. Smit Thakur",
+      "org": "Chair"
+    },
+    {
+      "role": "Press Notes Preparation & Photography Chair",
+      "name": "Prof. Ms. P. P. Deshmukh",
+      "org": ""
+    },
+    {
+      "role": "Minutes of Meetings and Documentation",
+      "name": "Dr. H. D. Patil",
+      "org": ""
+    },
+    {
+      "role": "Minutes of Meetings and Documentation",
+      "name": "Prof. P. V. Bobade",
+      "org": ""
+    },
+    {
+      "role": "Electrical Backup",
+      "name": "Prof. Amol Dhanbhar",
+      "org": ""
+    }
   ]
 }

@@ -57,7 +57,7 @@ const icons = {
   ),
 };
 
-const pageRoutes = new Set(['committee', 'author-guidelines', 'payment','venue']);
+const pageRoutes = new Set(['committee', 'author-guidelines', 'venue', 'program', 'contact']);
 
 function getHashRoute() {
   return window.location.hash.replace(/^#\/?/, '');
@@ -70,6 +70,80 @@ function buildGoogleMapUrl(query) {
   });
   return `https://www.google.com/maps/search/?${params.toString()}`;
 }
+
+const programTracks = [
+  {
+    title: 'Computing and Processing',
+    topics: [
+      'Computer Architecture and Organization',
+      'Parallel, Distributed, and High-Performance Computing',
+      'Cloud, Edge, and Fog Computing',
+      'Operating Systems and Middleware',
+      'Embedded and Real-Time Systems',
+      'Green and Energy-Efficient Computing',
+      'Quantum Computing and Simulators',
+      'Compiler Design and Optimization',
+      'System and Software Security',
+      'Digital Signal Processing (DSP)',
+      'Image and Video Processing',
+      'Computer Vision and Pattern Recognition',
+    ],
+  },
+  {
+    title: 'Artificial Intelligence and Machine Learning',
+    topics: [
+      'Machine Learning Algorithms and Theory',
+      'Deep Learning and Neural Networks',
+      'Natural Language Processing',
+      'Computer Vision and Pattern Recognition',
+      'Reinforcement and Multi-Agent Learning',
+      'Generative AI and Foundation Models',
+      'Explainable and Trustworthy AI',
+      'AI for Cyber Security',
+      'Adversarial Machine Learning and AI Security',
+    ],
+  },
+  {
+    title: 'Data Science and Analytics',
+    topics: [
+      'Big Data Analytics and Platforms',
+      'Data Mining and Knowledge Discovery',
+      'Statistical Modeling and Predictive Analytics',
+      'Time-Series and Streaming Analytics',
+      'Data Visualization and Visual Analytics',
+      'Business Intelligence and Decision Support',
+      'Graph Analytics and Network Science',
+      'Data Engineering and Data Pipelines',
+      'Data Privacy and Secure Analytics',
+      'Privacy-Preserving Data Mining',
+    ],
+  },
+  {
+    title: 'Communication and Networking',
+    topics: [
+      'Wireless and Mobile Communication (5G/6G)',
+      'Internet of Things (IoT) and Sensor Networks',
+      'Computer Networks and Protocol Development',
+      'Software-Defined Networking (SDN) and NFV',
+      'Network Performance, QoS, and Traffic Engineering',
+      'Vehicular, Ad Hoc, and Mesh Networks',
+      'Network and Communication Security',
+    ],
+  },
+  {
+    title: 'Robotics and Automation',
+    topics: [
+      'Robotics Systems and Architectures',
+      'Control Systems and Automation',
+      'Autonomous Robots and Vehicles',
+      'Industrial Robotics and Smart Manufacturing',
+      'Swarm and Multi-Robot Systems',
+      'Robot Perception, Localization, and SLAM',
+      'Cyber-Physical Systems Security',
+      'Secure and Safe Autonomous Systems',
+    ],
+  },
+];
 
 function App() {
   const [route, setRoute] = useState(() => getHashRoute());
@@ -197,8 +271,9 @@ function App() {
         {currentPage === 'home' && <HomePage onGoPage={goPage} onImageClick={(img) => setSelectedImage(img)} />}
         {currentPage === 'committee' && <CommitteePage />}
         {currentPage === 'author-guidelines' && <AuthorsPage />}
-        {currentPage === 'payment' && <PaymentPage />}
+        {currentPage === 'program' && <ProgramPage />}
         {currentPage === 'venue' && <VenuePage />}
+        {currentPage === 'contact' && <ContactPage />}
       </main>
 
       {selectedImage && (
@@ -251,9 +326,9 @@ function Navbar({ activeNav, logo, mobileOpen, navScrolled, navbarRef, onGoPage,
             </li>
             <li><NavLink activeNav={activeNav} navKey="committee" onClick={() => onGoPage('committee')}>Committee</NavLink></li>
             <li><NavLink activeNav={activeNav} navKey="author-guidelines" onClick={() => onGoPage('author-guidelines')}>For Authors</NavLink></li>
-            <li><NavLink activeNav={activeNav} navKey="dates" onClick={() => onGoSection('dates')}>Program</NavLink></li>
+            <li><NavLink activeNav={activeNav} navKey="program" onClick={() => onGoPage('program')}>Program</NavLink></li>
             <li ><NavLink activeNav={activeNav} navKey="venue" onClick={() => onGoPage('venue')}>Venue</NavLink></li>
-            <li><NavLink activeNav={activeNav} navKey="contact" onClick={() => onGoSection('site-footer')}>Contact</NavLink></li>
+            <li><NavLink activeNav={activeNav} navKey="contact" onClick={() => onGoPage('contact')}>Contact</NavLink></li>
           </ul>
           <button className={`hamburger ${mobileOpen ? 'open' : ''}`} onClick={onToggleMobile} aria-controls="mobile-nav" aria-expanded={mobileOpen} aria-label="Toggle navigation">
             <span></span><span></span><span></span>
@@ -273,9 +348,9 @@ function Navbar({ activeNav, logo, mobileOpen, navScrolled, navbarRef, onGoPage,
           </li>
           <li><NavLink activeNav={activeNav} navKey="committee" onClick={() => onGoPage('committee')}>Committee</NavLink></li>
           <li><NavLink activeNav={activeNav} navKey="author-guidelines" onClick={() => onGoPage('author-guidelines')}>For Authors</NavLink></li>
-          <li><NavLink activeNav={activeNav} navKey="dates" onClick={() => onGoSection('dates')}>Program</NavLink></li>
+          <li><NavLink activeNav={activeNav} navKey="program" onClick={() => onGoPage('program')}>Program</NavLink></li>
           <li><NavLink activeNav={activeNav} navKey="venue" onClick={() => onGoPage('venue')}>Venue</NavLink></li>
-          <li><NavLink activeNav={activeNav} navKey="contact" onClick={() => onGoSection('site-footer')}>Contact</NavLink></li>
+          <li><NavLink activeNav={activeNav} navKey="contact" onClick={() => onGoPage('contact')}>Contact</NavLink></li>
         </ul>
       </div>
     </>
@@ -316,7 +391,7 @@ function HomePage({ onGoPage, onImageClick }) {
 
   return (
     <>
-      <section id="home" className="section" style={{ paddingTop: '3.5rem', paddingBottom: '3.5rem', textAlign: 'center', background: 'var(--bg)' }}>
+      <section id="home" className="section home-hero" style={{ paddingTop: '3.5rem', paddingBottom: '3.5rem', textAlign: 'center' }}>
         <div className="hero-inner section-inner">
           <h1 className="hero-title">
             International Conference on Automation<br />and Resilient Innovative Expert System
@@ -329,7 +404,7 @@ function HomePage({ onGoPage, onImageClick }) {
           </div>
           <div className="hero-btns">
             <button className="btn btn-blue" onClick={() => onGoPage('author-guidelines')}>{icons.arr} Call for Papers</button>
-            <button className="btn btn-outline-blue" onClick={() => onGoPage('payment')}>Submit Paper {icons.arr}</button>
+            <button className="btn btn-outline-blue">Submit Paper {icons.arr}</button>
           </div>
         </div>
       </section>
@@ -339,10 +414,10 @@ function HomePage({ onGoPage, onImageClick }) {
           <div className="welcome-grid">
             <div>
               <span className="sec-eyebrow">About the Conference</span>
-              <h2 className="sec-title">Welcome To ICARIES Conference 2026</h2>
+              <h2 className="sec-title">Welcome To ICARIES 2026</h2>
               <div className="sec-bar"></div>
               <div className="welcome-text">
-                <p>We are delighted to invite you to the 2nd International Conference on Intelligent Computing and Sustainable Innovation in Technology (ICARIES), scheduled to take place from September 8th to 10th, 2026. Hosted by Silicon University in Odisha, India, this conference promises to be a pivotal event for professionals and enthusiasts in the fields of technology, engineering, and innovation.</p>
+                <p>The conference theme “Innovative Technologies for Resilient Systems” focuses on the development of advanced engineering and computing solutions that enhance the reliability, robustness, and adaptability of modern technological infrastructures. As technological systems become increasingly interconnected and complex, ensuring their ability to withstand disruptions, maintain performance, and recover from failures has become a critical research priority. The conference aims to explore innovative approaches in computing and processing, including intelligent algorithms, artificial intelligence, machine learning, and scalable cloud and edge computing architectures. It also addresses advancements in communication, networking, and broadcasting, emphasizing secure, fault-tolerant, and resilient communication frameworks. Additionally, the theme highlights progress in robotics and control systems, particularly in autonomous systems and adaptive control. By bringing together researchers, academicians, and industry professionals, the conference provides a platform to share emerging technologies and interdisciplinary research that contribute to the design of reliable and resilient technological systems for future applications.  </p>
                 <p>ICARIES provides a dynamic platform for researchers, academics, industry professionals, and policymakers to exchange ideas, present their latest research findings, and explore innovative solutions in the realms of intelligent computing and sustainable technology. This interdisciplinary conference aims to foster collaboration and knowledge sharing across a range of specialized tracks.</p>
                 <p>ICARIES 2026 is organized in hybrid mode, bolstering the global presence of the event. Delegates will be able to decide whether to attend physically or virtually. We look forward to meeting you at Silicon University, Odisha or virtually.</p>
               </div>
@@ -473,40 +548,88 @@ function HomePage({ onGoPage, onImageClick }) {
   );
 }
 
+const operationalRoleGroups = [
+  'Registration Chair',
+  'Hall Arrangement',
+  'Food Arrangement and Transportation Chair',
+  'Session Management',
+  'Hospitality Committee',
+  'Publicity Chair',
+  'Website and CMT Handling Chair',
+  'Design and Printing Committee',
+  'Inauguration & Stage Arrangement Chair',
+  'Press Notes Preparation & Photography Chair',
+  'Minutes of Meetings and Documentation',
+  'Electrical Backup'
+];
+
+function renderOperationalGroup(role, members, showDivider = false) {
+  if (!members.length) return null;
+
+  return (
+    <>
+      <div className="group-label">{role}</div>
+      <div className="members-grid">{renderMemberCards(members, true)}</div>
+      {showDivider ? <div className="divider"></div> : null}
+    </>
+  );
+}
+
 function CommitteePage() {
   return (
     <>
-      <div className="subpage-hero">
-        <div className="subpage-hero-inner">
-          <span className="sec-eyebrow">ICARIES 2026</span>
-          <h1 className="sec-title" style={{ fontSize: 'clamp(1.6rem,4vw,2.8rem)' }}>Technical Program Committee</h1>
-          <div className="sec-bar"></div>
-        </div>
-      </div>
-
-      <div className="section">
+      <section className="section section-tight">
         <div className="section-inner">
-          <div className="group-label">International Committee</div>
-          <div className="members-grid">{renderMemberCards(committeeData.international)}</div>
-          <div className="divider"></div>
-          <div className="group-label">National Committee</div>
-          <div className="members-grid">{renderMemberCards(committeeData.national)}</div>
+          <div className="section-heading">
+            <span className="sec-eyebrow">ICARIES 2026</span>
+            <h2 className="sec-title">Organizing Committee</h2>
+            <div className="sec-bar"></div>
+          </div>
+          <div className="members-grid">{renderMemberCards(committeeData.organizing, true)}</div>
         </div>
-      </div>
+      </section>
 
-      <div className="banner-dark">
-        <h2>Organizing <span>Team</span></h2>
-      </div>
-
-      <div className="section">
+      <section className="section alt section-tight">
         <div className="section-inner">
-          <div className="group-label">Organizing Committee</div>
-          <div className="members-grid" style={{ gridTemplateColumns: 'repeat(3,1fr)' }}>{renderMemberCards(committeeData.organizing, true)}</div>
+          <div className="section-heading">
+            <span className="sec-eyebrow">ICARIES 2026</span>
+            <h2 className="sec-title">Technical and Academics Committee</h2>
+            <div className="sec-bar"></div>
+          </div>
+
+          <div className="group-label">Technical Committee</div>
+          <div className="members-grid">{renderMemberCards(committeeData.technical, true)}</div>
+
           <div className="divider"></div>
-          <div className="group-label">Chair Persons &amp; Publication Chairs</div>
-          <div className="members-grid">{renderMemberCards(committeeData.chairs, true)}</div>
+
+          <div className="group-label">Publication Committee</div>
+          <div className="members-grid">{renderMemberCards(committeeData.publication, true)}</div>
+
+          <div className="divider"></div>
+
+          <div className="group-label">Advisory Committee</div>
+          <div className="members-grid">{renderMemberCards(committeeData.advisory, true)}</div>
+
+          <div className="divider"></div>
+
+          <div className="group-label">Plagiarism &amp; AI Checking Committee</div>
+          <div className="members-grid">{renderMemberCards(committeeData.plagiarism, true)}</div>
         </div>
-      </div>
+      </section>
+
+      <section className="section section-tight">
+        <div className="section-inner">
+          <div className="section-heading">
+            <span className="sec-eyebrow">ICARIES 2026</span>
+            <h2 className="sec-title">Operations and Logistics Committee</h2>
+            <div className="sec-bar"></div>
+          </div>
+          {operationalRoleGroups.map((role, index) => {
+            const members = committeeData.operational.filter((member) => member.role === role);
+            return renderOperationalGroup(role, members, index < operationalRoleGroups.length - 1);
+          })}
+        </div>
+      </section>
     </>
   );
 }
@@ -525,7 +648,7 @@ function AuthorsPage() {
   return (
     <>
       <div className="subpage-hero">
-        <div className="subpage-hero-inner">
+        <div className="subpage-hero-inner subpage-hero-inner-centered">
           <span className="sec-eyebrow">For Researchers</span>
           <h1 className="sec-title" style={{ fontSize: 'clamp(1.6rem,4vw,2.8rem)' }}>Author Guidelines</h1>
           <div className="sec-bar"></div>
@@ -577,7 +700,13 @@ function AuthorsPage() {
             </ul>
             <div className="submit-btns">
               <button className="btn btn-blue">Submit Paper {icons.arr}</button>
-              <button className="btn btn-outline-blue">Download Template</button>
+              <button
+                type="button"
+                className="btn btn-outline-blue"
+                onClick={() => window.open('https://www.ieee.org/conferences/publishing/templates', '_blank', 'noopener,noreferrer')}
+              >
+                Download Template
+              </button>
             </div>
           </div>
         </div>
@@ -586,53 +715,99 @@ function AuthorsPage() {
   );
 }
 
-function PaymentPage() {
+function ProgramPage() {
   return (
     <>
       <div className="subpage-hero">
-        <div className="subpage-hero-inner">
-          <span className="sec-eyebrow">ICARIES 2026</span>
-          <h1 className="sec-title">Payment Section</h1>
+        <div className="subpage-hero-inner subpage-hero-inner-centered">
+          <span className="sec-eyebrow">Program Tracks</span>
+          <h1 className="sec-title" style={{ fontSize: 'clamp(1.6rem,4vw,2.8rem)' }}>Technical Themes & Topics</h1>
           <div className="sec-bar"></div>
+          <p className="program-intro" style={{ color: 'rgba(255,255,255,.5)', fontSize: '.95rem' }}>
+            The ICARIES 2026 program is organized into specialized technical themes, each guided by industry and academic chairs, with a curated set of topic clusters for submissions and sessions.
+          </p>
         </div>
       </div>
 
-      <div className="section">
+      <section className="section">
         <div className="section-inner">
-          <h2>Registration Payment Details</h2>
-          <div className="members-grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
-            <div className="member-card">
-              <div className="member-name">Bank Details</div>
-              <div className="member-org">Account Name: ICARIES 2026</div>
-              <div className="member-org">Account Number: XXXXXXXX</div>
-              <div className="member-org">IFSC Code: XXXXX</div>
-            </div>
-
-            <div className="member-card">
-              <div className="member-name">UPI Payment</div>
-              <div className="member-org">UPI ID: example@upi</div>
-              <div className="member-org">Scan QR Code (to be added)</div>
-            </div>
+          <div className="program-tracks-grid">
+            {programTracks.map((track) => (
+              <article key={track.title} className="program-track-card reveal">
+                <h3 className="track-title">{track.title}</h3>
+                {track.chairs ? <p className="track-chairs">{track.chairs}</p> : null}
+                <ul className="track-topics">
+                  {track.topics.map((topic) => (
+                    <li className="track-topic" key={topic}>{topic}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
           </div>
         </div>
+      </section>
+
+    </>
+  );
+}
+
+function ContactPage() {
+  const contactPeople = [
+    {
+      name: 'Gr bamnote sir',
+      email: 'principal@mitra.ac.in',
+      mobile: '0721-2681246',
+    },
+    {
+      name: 'Dr. C N Deshmukh',
+      email: 'hod_iiot@mitra.ac.in',
+      mobile: '0721-2681246',
+    },
+    {
+      name: 'Dr. M a pund',
+      email: 'hod_comp@mitra.ac.in',
+      mobile: '0721-2681246',
+    },
+    {
+      name: 'Prof. Arpit Chaudhari',
+      email: 'auchaudhari@mitra.ac.in',
+      mobile: '9021117416',
+    },
+  ];
+
+  return (
+    <>
+      <div className="subpage-hero">
+        <div className="subpage-hero-inner subpage-hero-inner-centered">
+          <span className="sec-eyebrow">Contact Information</span>
+          <h1 className="sec-title" style={{ fontSize: 'clamp(1.6rem,4vw,2.8rem)' }}>Conference Contacts</h1>
+          <div className="sec-bar"></div>
+          <p style={{ color: 'rgba(255,255,255,.5)', fontSize: '.95rem', marginTop: '.4rem' }}>
+            Reach out to our organizing team for conference and author support.
+          </p>
+        </div>
       </div>
+
+      <section className="section">
+        <div className="section-inner">
+          <div className="contact-grid">
+            {contactPeople.map((person) => (
+              <article className="contact-card reveal" key={person.name}>
+                <div className="contact-card-icon">{icons.user}</div>
+                <h3 className="contact-card-title">{person.name}</h3>
+                <div className="contact-card-detail"><strong>Email:</strong> {person.email}</div>
+                <div className="contact-card-detail"><strong>Mobile:</strong> {person.mobile}</div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }
 
 function VenuePage() {
-  const [selectedMapLocation, setSelectedMapLocation] = useState(null);
-
   const locations = [
-    {
-      id: 'amravati',
-      name: 'Amravati City',
-      address: 'Amravati, Maharashtra, India',
-      description: 'The cultural heart of Vidarbha region, strategically located and well-connected.',
-      lat: 20.9517,
-      lng: 77.7567,
-      mapQuery: 'Amravati, Maharashtra, India'
-    },
     {
       id: 'prmitr',
       name: 'Prof. Ram Meghe Institute of Technology and Research',
@@ -647,27 +822,33 @@ function VenuePage() {
   return (
     <>
       <div className="subpage-hero">
-        <div className="subpage-hero-inner">
+        <div className="subpage-hero-inner subpage-hero-inner-centered">
           <span className="sec-eyebrow">Visit PRMITR</span>
           <h1 className="sec-title" style={{ fontSize: 'clamp(1.6rem,4vw,2.8rem)' }}>
             Venue Information
           </h1>
           <div className="sec-bar"></div>
+          <p style={{ color: 'rgba(255,255,255,.5)', fontSize: '.95rem', marginTop: '.4rem' }}>
+            Join us at PRMITR, Badnera, and experience a vibrant venue that inspires learning, collaboration, and innovation.
+          </p>
         </div>
       </div>
 
       <section className="section">
         <div className="section-inner">
-          <span className="sec-eyebrow">Section 1</span>
-          <h2 className="sec-title">Location</h2>
-          <div className="sec-bar"></div>
-          <div className="locations-grid">
+          <div className="page-section-header page-section-header-centered">
+            <span className="sec-eyebrow">Conference Venue</span>
+            <h2 className="sec-title">Location</h2>
+            <div className="sec-bar center"></div>
+            <p className="venue-section-copy">The conference venue is centered around the PRMITR campus in Badnera, giving visitors direct access to the event location with a cleaner and more focused venue experience.</p>
+          </div>
+          <div className="locations-grid locations-grid-single">
             {locations.map((location) => (
-              <article key={location.id} className="location-card">
+              <article key={location.id} className="location-card location-card-featured">
                 <div className="location-map-mini">
                   <iframe
                     width="100%"
-                    height="250"
+                    height="240"
                     style={{ border: 'none', borderRadius: '12px' }}
                     loading="lazy"
                     allowFullScreen=""
@@ -696,10 +877,12 @@ function VenuePage() {
 
       <section className="section alt">
         <div className="section-inner">
-          <span className="sec-eyebrow">Section 2</span>
-          <h2 className="sec-title">Accommodation</h2>
-          <div className="sec-bar"></div>
-          <p>Choose from recommended hotels near the conference venue, with convenient booking access.</p>
+          <div className="page-section-header page-section-header-centered">
+            <span className="sec-eyebrow">Stay Nearby</span>
+            <h2 className="sec-title">Accommodation</h2>
+            <div className="sec-bar center"></div>
+            <p className="venue-section-copy">Choose from recommended hotels near the conference venue, with convenient booking access.</p>
+          </div>
           <div className="hotel-grid">
             <article className="hotel-card">
               <div className="hotel-card-img">
@@ -727,9 +910,11 @@ function VenuePage() {
 
       <section className="section">
         <div className="section-inner">
-          <span className="sec-eyebrow">Section 3</span>
-          <h2 className="sec-title">Transportation Modes</h2>
-          <div className="sec-bar"></div>
+          <div className="page-section-header page-section-header-centered">
+            <span className="sec-eyebrow">Travel Planning</span>
+            <h2 className="sec-title">Transportation Modes</h2>
+            <div className="sec-bar center"></div>
+          </div>
           
           <div className="transport-journey">
             <div className="journey-stage">
@@ -740,7 +925,7 @@ function VenuePage() {
                   <div className="transport-icon"><i className="fa-solid fa-plane"></i></div>
                   <h4 className="transport-name">Aeroplane</h4>
                   <p className="transport-detail"><strong>Dr. Ambedkar International Airport</strong></p>
-                  <p className="transport-desc">International airport with flights from major Indian and international cities. Located ~80 km from city center. Approximately 1-2 hours to Amravati.</p>
+                  <p className="transport-desc">International airport with flights from major Indian and international cities. Located ~80 km from city center. </p>
                 </article>
                 <article className="transport-card">
                   <div className="transport-icon"><i className="fa-solid fa-train-subway"></i></div>
@@ -759,7 +944,7 @@ function VenuePage() {
 
             <div className="journey-stage">
               <h3 className="stage-title">Stage 2: Nagpur to Amravati</h3>
-              <p className="stage-subtitle">Distance: ~250 km | Estimated travel time: 3-5 hours</p>
+              <p className="stage-subtitle">Distance: ~150 km | Estimated travel time: ~ 3 hours</p>
               <div className="transport-grid">
                 <article className="transport-card">
                   <div className="transport-icon"><i className="fa-solid fa-car"></i></div>
@@ -803,14 +988,10 @@ function SiteFooter({ onGoPage, onGoSection }) {
               </div>
             </div>
             <p className="footer-desc">
-              2nd International Conference on Automation and Resilient Innovative Expert System. 
-              A flagship event fostering global innovation in intelligent systems and sustainable technology.
+              ICARIES 2026 focuses on innovative and resilient technologies in intelligent computing, communication, and automation.
+              The conference brings together researchers, academicians, and industry experts to share ideas and advancements in sustainable and reliable technological systems.
+              It will be conducted in hybrid mode at Silicon University and virtually.
             </p>
-            <div className="footer-socials">
-              {['fb', 'tw', 'ln', 'ig'].map(s => (
-                <span key={s} className="social-icon"></span>
-              ))}
-            </div>
           </div>
 
           <div className="footer-col">
@@ -829,8 +1010,6 @@ function SiteFooter({ onGoPage, onGoSection }) {
             <ul>
               <li><a href="/" onClick={(e) => { e.preventDefault(); onGoPage('author-guidelines'); }}>Call for Papers</a></li>
               <li><a href="/" onClick={(e) => { e.preventDefault(); onGoPage('author-guidelines'); }}>Submission Guidelines</a></li>
-              <li><a href="/" onClick={(e) => { e.preventDefault(); onGoPage('payment'); }}>Registration Fees</a></li>
-              <li><a href="/" onClick={(e) => { e.preventDefault(); onGoPage('payment'); }}>Payment Portal</a></li>
             </ul>
           </div>
 
@@ -842,11 +1021,11 @@ function SiteFooter({ onGoPage, onGoSection }) {
             </div>
             <div className="footer-c-item">
               {icons.mail}
-              <span>info@icaries.in</span>
+              <span>principal@mitra.ac.in</span>
             </div>
             <div className="footer-c-item">
-               <svg style={{width:'14px', height:'14px'}} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.81 12.81 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
-               <span></span>
+              <svg style={{ width: '14px', height: '14px' }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.81 12.81 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+              <span>0721-2681246</span>
             </div>
           </div>
         </div>
@@ -855,9 +1034,7 @@ function SiteFooter({ onGoPage, onGoSection }) {
           <div className="footer-bottom-inner">
             <div>
               <span>© 2026 ICARIES. Hosted with excellence by PRMITR-Badnera.</span>
-              <div style={{ fontSize: '0.75rem', marginTop: '0.3rem', opacity: '0.6' }}>
-                Developed by Shweta Rathod & Amruta Topale
-              </div>
+              <div style={{ fontSize: '0.75rem', marginTop: '0.3rem', opacity: '0.6' }}>Developed by Amruta Topale</div>
             </div>
             <div className="footer-bottom-links">
               <a href="#">Privacy Policy</a>
